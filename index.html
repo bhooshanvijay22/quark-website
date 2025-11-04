@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quark - IIT Guwahati Physics Community</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Set default font */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #E0E0E0; /* Light gray text for dark bg */
+            /* This dark gradient is more dynamic than pure black */
+            background: linear-gradient(135deg, #050a19, #02040a);
+        }
+
+        /* The interactive particle canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0; /* Behind all content */
+            opacity: 0.6;
+        }
+
+        /* All page content must be in a relative container to sit on top of the canvas */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Cool gradient text effect */
+        .gradient-text {
+            background: linear-gradient(90deg, #4F46E5, #D946EF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism card effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05); /* Very light white bg */
+            backdrop-filter: blur(15px); /* The "frost" */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Scroll-fade-in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- The interactive background canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- All content lives in this wrapper, on top of the canvas -->
+    <div class="content-wrapper">
+
+        <!-- Header/Navbar -->
+        <header class="sticky top-0 z-50 w-full">
+            <nav class="max-w-6xl mx-auto px-4 py-4">
+                <div class="flex justify-between items-center bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl shadow-lg px-6 py-3">
+                    <a href="#" class="text-3xl font-bold gradient-text">Quark</a>
+                    <div class="hidden md:flex space-x-6 items-center">
+                        <a href="#about" class="text-gray-300 hover:text-white transition duration-300">About Us</a>
+                        <a href="#events" class="text-gray-300 hover:text-white transition duration-300">Events</a>
+                        <a href="#team" class="text-gray-300 hover:text-white transition duration-300">Our Team</a>
+                        <a href="#contact" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2 px-4 rounded-lg transition duration-300 transform hover:scale-105">Join Us</a>
+                    </div>
+                    <!-- Mobile menu button (add functionality later) -->
+                    <div class="md:hidden">
+                        <button class="text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Hero Section -->
+            <section class="min-h-screen flex items-center justify-center text-center px-4 py-20">
+                <div class="max-w-4xl">
+                    <h1 class="text-6xl md:text-8xl font-extrabold text-white mb-6">
+                        Explore the <span class="gradient-text">Universe</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                        Welcome to Quark, the official Physics Student Community of IIT Guwahati. We are the nexus of curiosity, discovery, and innovation.
+                    </p>
+                    <a href="#about" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105 shadow-xl">
+                        Discover More
+                    </a>
+                </div>
+            </section>
+
+            <!-- About Us Section -->
+            <section id="about" class="py-20 px-4 max-w-6xl mx-auto">
+                <div class="glass-card rounded-2xl p-8 md:p-12 fade-in">
+                    <h2 class="text-4xl font-bold text-white text-center mb-6">What is <span class="gradient-text">Quark</span>?</h2>
+                    <p class="text-lg text-gray-300 mb-4 text-center max-w-3xl mx-auto">
+                        Quark is more than just a club; it's a vibrant community for everyone passionate about the laws that govern our universe. From mind-bending quantum mechanics to the vastness of the cosmos, we explore it all.
+                    </p>
+                    <p class="text-lg text-gray-300 text-center max-w-3xl mx-auto">
+                        Our mission is to foster a love for physics, connect students with faculty, and create opportunities for research, discussion, and, of course, fun!
+                    </p>
+                </div>
+            </section>
+
+            <!-- Upcoming Events Section -->
+            <section id="events" class="py-20 px-4">
+                <h2 class="text-4xl font-bold text-white text-center mb-12 fade-in">Upcoming Events</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    
+                    <!-- Event Card 1 -->
+                    <div class="glass-card rounded-2xl overflow-hidden p-6 text-center fade-in">
+                        <div class="text-5xl mb-4">🌌</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Astro Night</h3>
+                        <p class="text-indigo-300 mb-4">Nov 15, 2025 | New SAC Rooftop</p>
+                        <p class="text-gray-300">
+                            Join us for a night of stargazing. We'll have telescopes, expert guides, and hot chocolate. (Filler text)
+                        </p>
+                    </div>
+
+                    <!-- Event Card 2 -->
+                    <div class="glass-card rounded-2xl overflow-hidden p-6 text-center fade-in">
+                        <div class="text-5xl mb-4">💡</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Quantum Leaps Workshop</h3>
+                        <p class="text-indigo-300 mb-4">Nov 22, 2025 | Core 4, 4001</p>
+                        <p class="text-gray-300">
+                            A hands-on workshop introducing the basics of quantum computing. No prior experience needed! (Filler text)
+                        </p>
+                    </div>
+
+                    <!-- Event Card 3 -->
+                    <div class="glass-card rounded-2xl overflow-hidden p-6 text-center fade-in">
+                        <div class="text-5xl mb-4">🚀</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Physics Fest 2026</h3>
+                        <p class="text-indigo-300 mb-4">Jan 10-12, 2026 | Campus-wide</p>
+                        <p class="text-gray-300">
+                            Our annual flagship event! Get ready for guest lectures, competitions, and science exhibitions. (Filler text)
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Our Team Section -->
+            <section id="team" class="py-20 px-4">
+                <h2 class="text-4xl font-bold text-white text-center mb-12 fade-in">Meet the <span class="gradient-text">Nucleus</span></h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                    
+                    <!-- Team Member Card -->
+                    <div class="glass-card p-6 text-center rounded-2xl fade-in">
+                        <img src="https://placehold.co/200x200/4F46E5/FFFFFF?text=Rohan" alt="Rohan Verma" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-white/20">
+                        <h3 class="text-2xl font-bold text-white">Rohan Verma</h3>
+                        <p class="text-indigo-300">President</p>
+                        <p class="text-sm text-gray-300 mt-2">"To infinity and beyond... but let's calculate the trajectory first."</p>
+                    </div>
+
+                    <!-- Team Member Card -->
+                    <div class="glass-card p-6 text-center rounded-2xl fade-in">
+                        <img src="https://placehold.co/200x200/D946EF/FFFFFF?text=Priya" alt="Priya Sharma" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-white/20">
+                        <h3 class="text-2xl font-bold text-white">Priya Sharma</h3>
+                        <p class="text-purple-300">Vice President</p>
+                        <p class="text-sm text-gray-300 mt-2">"Managing the chaos, one particle at a time."</p>
+                    </div>
+
+                    <!-- Team Member Card -->
+                    <div class="glass-card p-6 text-center rounded-2xl fade-in">
+                        <img src="https://placehold.co/200x200/10B981/FFFFFF?text=Ankit" alt="Ankit Gupta" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-white/20">
+                        <h3 class="text-2xl font-bold text-white">Ankit Gupta</h3>
+                        <p class="text-emerald-300">Events Head</p>
+                        <p class="text-sm text-gray-300 mt-2">"What if the universe is just one big, crazy event?"</p>
+                    </div>
+
+                    <!-- Team Member Card -->
+                    <div class="glass-card p-6 text-center rounded-2xl fade-in">
+                        <img src="https://placehold.co/200x200/F59E0B/FFFFFF?text=Sneha" alt="Sneha Reddy" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-white/20">
+                        <h3 class="text-2xl font-bold text-white">Sneha Reddy</h3>
+                        <p class="text-amber-300">PR Head</p>
+                        <p class="text-sm text-gray-300 mt-2">"Making physics sound as cool as it actually is."</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer id="contact" class="py-12 mt-20 border-t border-white/10">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <h3 class="text-3xl font-bold text-white mb-4">Get in Touch</h3>
+                <p class="text-lg text-gray-300 mb-8">Follow our journey, join our events, or just say hi!</p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <!-- LinkedIn (from your link) -->
+                    <a href="https://www.linkedin.com/company/quarkiitg/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition duration-300 transform hover:scale-110">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
+                    </a>
+                    <!-- Placeholder Instagram -->
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300 transform hover:scale-110">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.225-1.664 4.771-4.919 4.919-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.266-.057 1.646-.07 4.85-.07zm0 2.16c-3.07 0-3.446.012-4.653.068-2.652.122-3.998 1.47-4.12 4.12C3.332 9.47 3.32 9.846 3.32 12s.012 2.53.068 3.737c.121 2.652 1.468 3.998 4.12 4.12C9.554 19.91 9.93 19.922 12 19.922s2.446-.012 3.653-.068c2.652-.122 3.998-1.47 4.12-4.12C19.91 14.53 19.922 14.154 19.922 12s-.012-2.53-.068-3.737c-.121-2.652-1.468-3.998-4.12-4.12C15.446 4.332 15.07 4.32 12 4.32zm0 2.92c-2.484 0-4.492 2.008-4.492 4.492s2.008 4.492 4.492 4.492 4.492-2.008 4.492-4.492-2.008-4.492-4.492-4.492zm0 7.24c-1.51 0-2.748-1.238-2.748-2.748s1.238-2.748 2.748-2.748 2.748 1.238 2.748 2.748-1.238 2.748-2.748 2.748zm4.388-7.808c-.596 0-1.08.484-1.08 1.08s.484 1.08 1.08 1.08 1.08-.484 1.08-1.08-.484-1.08-1.08-1.08z" clip-rule="evenodd"/></svg>
+                    </a>
+                    <!-- Placeholder Mail -->
+                    <a href="mailto:placeholder@iitg.ac.in" class="text-gray-400 hover:text-white transition duration-300 transform hover:scale-110">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 4H2C.9 4 0 4.9 0 6v12c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V6c0-1.1-.9-4-2-4zm0 4l-10 7L2 8V6l10 7 10-7v2z"/></svg>
+                    </a>
+                </div>
+                <p class="text-gray-500 text-sm">
+                    &copy; 2025 Quark, IIT Guwahati. All rights reserved.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- JavaScript for animations -->
+    <script>
+        // 1. "Crazy" Interactive FLUID Background
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray = [];
+        const particleColor = 'rgba(255, 255, 255, 0.7)';
+        const connectionDistance = 120; // Shorter distance for a denser mesh look
+
+        // Mouse object - larger radius for more noticeable effect
+        const mouse = {
+            x: null,
+            y: null,
+            radius: 220 // Increased interaction radius
+        };
+
+        window.addEventListener('mousemove', (event) => {
+            mouse.x = event.x;
+            mouse.y = event.y;
+        });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                // Store the original position to "spring" back to
+                this.baseX = this.x;
+                this.baseY = this.y;
+                // We will use directionX/Y as velocity
+                this.directionX = 0; 
+                this.directionY = 0;
+                this.size = size;
+                this.color = color;
+                // How much the particle "weighs" (resists force)
+                this.density = (Math.random() * 10) + 5; 
+            }
+
+            // Draw individual particle
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = particleColor;
+                ctx.fill();
+            }
+
+            // Update particle position, check for wall collision
+            update() {
+                let forceDirectionX = 0;
+                let forceDirectionY = 0;
+
+                // Check distance to mouse
+                if (mouse.x && mouse.y) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < mouse.radius) {
+                        // Calculate repulsion force
+                        let force = (mouse.radius - distance) / (mouse.radius * this.density);
+                        forceDirectionX = (this.x - mouse.x) * force;
+                        forceDirectionY = (this.y - mouse.y) * force;
+                    }
+                }
+                
+                // Add a "spring" force to return to base position
+                // This makes it "wobble" and feel like a fluid mesh
+                let springForceX = (this.baseX - this.x) * 0.01;
+                let springForceY = (this.baseY - this.y) * 0.01;
+
+                // Apply forces to velocity
+                this.directionX += forceDirectionX + springForceX;
+                this.directionY += forceDirectionY + springForceY;
+
+                // Apply friction/damping so it stops moving
+                this.directionX *= 0.92;
+                this.directionY *= 0.92;
+
+                // Move particle based on its velocity
+                this.x += this.directionX;
+                this.y += this.directionY;
+                
+                // Check for wall collision (simple bounds)
+                if (this.x < 0) this.x = 0;
+                if (this.x > canvas.width) this.x = canvas.width;
+                if (this.y < 0) this.y = 0;
+                if (this.y > canvas.height) this.y = canvas.height;
+
+                // Draw particle
+                this.draw();
+            }
+        }
+
+        // Create particle array
+        function init() {
+            particlesArray = [];
+            // Increase particle count for a denser "fluid"
+            let particleCount = (canvas.height * canvas.width) / 6000;
+            for (let i = 0; i < particleCount; i++) {
+                let size = (Math.random() * 1.5) + 0.5;
+                let x = Math.random() * canvas.width;
+                let y = Math.random() * canvas.height;
+                
+                particlesArray.push(new Particle(x, y, 0, 0, size, particleColor));
+            }
+        }
+
+        // Draw lines between particles
+        function connect() {
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                                 + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    
+                    if (distance < (connectionDistance * connectionDistance)) {
+                        let opacity = 1 - (distance / (connectionDistance * connectionDistance));
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.2})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+            
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+        
+        // Resize event
+        window.addEventListener('resize', () => {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            init();
+        });
+
+        // Start animations
+        init();
+        animate();
+
+
+        // 2. "Modern" Scroll Fade-In Animation
+        const fadeElems = document.querySelectorAll('.fade-in');
+
+        const observerOptions = {
+            root: null, // relative to the viewport
+            threshold: 0.1, // 10% of the element must be visible
+            rootMargin: "0px 0px -50px 0px" // trigger a little before it enters view
+        };
+
+        const scrollObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // Stop observing once it's visible
+                }
+            });
+        }, observerOptions);
+
+        fadeElems.forEach(el => {
+            scrollObserver.observe(el);
+        });
+
+    </script>
+
+</body>
+</html>
+
